@@ -9,7 +9,7 @@ A portfolio-ready web interface for teaching a bimanual robot through demonstrat
 - Left-arm, right-arm, and synchronized controls run in safe simulation mode.
 - Skills, demo-to-object mappings, and task recipes are saved locally under `Data/Skills_Dataset/`.
 - “Select from last frame” uses a bundled demonstration image in place of a large rosbag.
-- The Visit 1 completion video is included, replayable, and does not lock the domain.
+- The Visit 1 completion video is included, replayable, and served as a static CDN asset without locking the domain.
 
 ## Run locally
 

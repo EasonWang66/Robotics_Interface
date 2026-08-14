@@ -1,1 +1,1 @@
-# The portfolio API uses only Python's standard library.
+Flask==3.1.2

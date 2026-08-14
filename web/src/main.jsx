@@ -105,7 +105,7 @@ function DomainEditor({ domain, onSaved, onBack, notify }) {
 function VideoPlayer({ domain, participant, onComplete, onClose, notify }) {
   const [complete, setComplete] = useState(false);
   const finish = () => { if (complete) return; setComplete(true); onComplete(domain); };
-  return <div className="video-overlay"><section className="video-player"><div className="panel-heading"><div><div className="eyebrow">Visit 1 completion video</div><h2>{title(domain)}</h2></div><button className="icon" onClick={() => onClose(complete)}>×</button></div><video src={`/api/domains/${encodeURIComponent(domain)}/completion-video`} controls autoPlay onEnded={finish}/><p>{complete ? 'Video complete. You may replay it or close this window; the domain stays available.' : 'Watch the video or use the timeline. Finishing it will not lock this portfolio demo.'}</p>{complete && <div className="completion-banner">✓ Video completed</div>}</section></div>;
+  return <div className="video-overlay"><section className="video-player"><div className="panel-heading"><div><div className="eyebrow">Visit 1 completion video</div><h2>{title(domain)}</h2></div><button className="icon" onClick={() => onClose(complete)}>×</button></div><video src="/assets/box-packing-completion.MOV" controls autoPlay onEnded={finish}/><p>{complete ? 'Video complete. You may replay it or close this window; the domain stays available.' : 'Watch the video or use the timeline. Finishing it will not lock this portfolio demo.'}</p>{complete && <div className="completion-banner">✓ Video completed</div>}</section></div>;
 }
 
 function Workspace({ bootstrap, context, visit, onBack, onFinish, notify }) {
@@ -135,7 +135,7 @@ function App() {
   const startParticipant = async value => { setParticipant(value); const state = await api(`/api/participants/${encodeURIComponent(value)}/visit-state`); setCompleted(state.completedVisitOneDomains); };
   const finishDomain = async () => {
     if (!confirm('Are you done teaching this domain? Select OK to watch the required completion video.')) return;
-    const response = await fetch(`/api/domains/${encodeURIComponent(domain)}/completion-video`, { headers: { Range: 'bytes=0-0' } });
+    const response = await fetch('/assets/box-packing-completion.MOV', { headers: { Range: 'bytes=0-0' } });
     if (!response.ok) { notify('No completion video was found in this domain’s task-description folder.', 'error'); return; }
     setVideoDomain(domain); setDomain(null);
   };

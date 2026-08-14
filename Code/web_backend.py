@@ -63,9 +63,15 @@ class Recording:
 class SkillsService:
     """Filesystem and robot operations shared by all HTTP handlers."""
 
-    def __init__(self, repo_root: Path, ros_enabled: bool = ROS_ACCESSIBLE):
+    def __init__(
+        self,
+        repo_root: Path,
+        ros_enabled: bool = ROS_ACCESSIBLE,
+        participant_root: Path | None = None,
+    ):
         self.repo_root = repo_root.resolve()
         self.data_root = self.repo_root / "Data"
+        self.participant_root = (participant_root or self.data_root / "Skills_Dataset").resolve()
         self.results_root = self.repo_root / "Results"
         self.web_root = self.repo_root / "web" / "dist"
         self.ros_enabled = ros_enabled
@@ -77,7 +83,7 @@ class SkillsService:
         domain = safe_name(domain, "domain")
         if domain not in self.domain_names():
             raise ApiError(HTTPStatus.NOT_FOUND, "Unknown domain.")
-        path = self.data_root / "Skills_Dataset" / participant / domain
+        path = self.participant_root / participant / domain
         path.mkdir(parents=True, exist_ok=True)
         return path
 
@@ -333,7 +339,7 @@ class SkillsService:
     def visit_state(self, participant: str) -> dict[str, Any]:
         """Load persistent progress shared by the visit-selection screens."""
         participant = safe_name(participant, "participant ID")
-        path = self.data_root / "Skills_Dataset" / participant / "visit_state.json"
+        path = self.participant_root / participant / "visit_state.json"
         if not path.exists():
             return {"completedVisitOneDomains": []}
         state = json.loads(path.read_text(encoding="utf-8"))
@@ -347,7 +353,7 @@ class SkillsService:
         completed = set(state["completedVisitOneDomains"])
         completed.add(domain)
         state["completedVisitOneDomains"] = sorted(completed)
-        path = self.data_root / "Skills_Dataset" / participant / "visit_state.json"
+        path = self.participant_root / participant / "visit_state.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(state, indent=2), encoding="utf-8")
         self.log(participant, domain, "Completed Visit 1 domain video")
@@ -358,6 +364,9 @@ class SkillsService:
         domain = safe_name(domain, "domain")
         base = self.data_root / "Task_Descriptions" / domain
         videos = [path for path in base.rglob("*") if path.suffix.lower() in {".mp4", ".mov", ".avi", ".mkv"}]
+        public_video = self.repo_root / "web" / "public" / "assets" / "box-packing-completion.MOV"
+        if domain == "box_packing" and public_video.exists():
+            videos.append(public_video)
         if not videos:
             raise ApiError(HTTPStatus.NOT_FOUND, "No completion video was found for this domain.")
         return max(videos, key=lambda path: path.stat().st_mtime)
