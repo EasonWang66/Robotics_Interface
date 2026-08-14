@@ -2,10 +2,6 @@
 
 ## Description
 
-This project showcases part of my contribution to a learning-from-demonstration research interface for the Georgia Institute of Technology CORE Robotics Lab. The interface supports a structured teaching workflow in which users define reusable robot skills, demonstrate actions with one or two robotic arms, assign manipulated objects, and organize recorded skills into task recipes.
-
-This implementation focuses on the human-facing robotics workflow — participant and study-visit selection, domain selection, skill definition, bimanual arm controls, demonstration management, pixel-based object assignment, task sequencing, and completion-video review — with an emphasis on interactive frontend engineering and portfolio-ready deployment. The public version preserves the relevant interface and lightweight local backend while excluding private rosbags, LLM experiments, policy-learning code, and unrelated research files.
-
 During my internship with Georgia Tech's School of Interactive Computing, I helped transform a Python-driven robotic-arm manipulation interface into a JavaScript- and React-centered application aligned with Georgia Tech's visual identity and design system. My full-stack contributions included bimanual arm and gripper-control workflows, an integrated video playlist, LLM-assisted pixel-to-object matching, and updates to backend data structures and data management. Because the original research system is covered by an NDA, I rebuilt this portfolio repository independently, preserving its key interface patterns and functionality without including proprietary code, private research data, or restricted implementation details.
 
 ## How the System Works
@@ -19,10 +15,6 @@ Select the preview below to watch a short demonstration of the robotics teaching
 ## Link to Live Demo
 
 [https://robotics-interface-w4gq.vercel.app](https://robotics-interface-w4gq.vercel.app)
-
-## Project Repository
-
-[https://github.com/EasonWang66/Robotics_Interface](https://github.com/EasonWang66/Robotics_Interface)
 
 ## Original Python Interface
 
