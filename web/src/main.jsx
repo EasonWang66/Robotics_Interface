@@ -52,7 +52,9 @@ function RobotControls({ bootstrap, notify }) {
 }
 
 function FinalFramePicker({ context, demo, onSaved, onClose, notify }) {
-  const frameUrl = `${sessionPath(context.participant, context.domain)}/demos/${encodeURIComponent(demo)}/final-frame`;
+  const frameUrl = import.meta.env.PROD && !import.meta.env.VITE_API_ROOT
+    ? '/assets/portfolio-demo-frame.png'
+    : `${sessionPath(context.participant, context.domain)}/demos/${encodeURIComponent(demo)}/final-frame`;
   const select = async event => {
     const image = event.currentTarget;
     const bounds = image.getBoundingClientRect();

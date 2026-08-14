@@ -7,7 +7,8 @@ A portfolio-ready web interface for teaching a bimanual robot through demonstrat
 - Participant ID is prefilled as `portfolio_demo` and cannot be edited.
 - Visit and domain workflows remain interactive.
 - Left-arm, right-arm, and synchronized controls run in safe simulation mode.
-- Skills, demo-to-object mappings, and task recipes are saved locally under `Data/Skills_Dataset/`.
+- On the deployed portfolio, skills, demo-to-object mappings, and task recipes are saved in the visitor's browser.
+- When using the local Python backend, session data is saved under `Data/Skills_Dataset/`.
 - “Select from last frame” uses a bundled demonstration image in place of a large rosbag.
 - The Visit 1 completion video is included, replayable, and served as a static CDN asset without locking the domain.
 
@@ -36,4 +37,4 @@ The Vite development server forwards `/api` requests to the Python server.
 
 ## Repository scope
 
-This public version intentionally contains only the React interface, the lightweight Python API, one task description, and portfolio demonstration media. ROS commands are simulated so visitors can explore the controls safely without robot hardware.
+This public version intentionally contains only the React interface, the lightweight local Python API, one task description, and portfolio demonstration media. The Vercel build is self-contained and uses browser storage, so it does not wait for a server before rendering. ROS commands are simulated so visitors can explore the controls safely without robot hardware.

@@ -6,13 +6,8 @@
   "outputDirectory": "web/dist",
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
-  ],
-  "functions": {
-    "api/index.py": {
-      "excludeFiles": "{Code/test_*.py,web/**}"
-    }
-  }
+  ]
 }
