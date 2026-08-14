@@ -6,6 +6,16 @@ This project showcases part of my contribution to a learning-from-demonstration 
 
 This implementation focuses on the human-facing robotics workflow — participant and study-visit selection, domain selection, skill definition, bimanual arm controls, demonstration management, pixel-based object assignment, task sequencing, and completion-video review — with an emphasis on interactive frontend engineering and portfolio-ready deployment. The public version preserves the relevant interface and lightweight local backend while excluding private rosbags, LLM experiments, policy-learning code, and unrelated research files.
 
+During my internship with Georgia Tech's School of Interactive Computing, I helped transform a Python-driven robotic-arm manipulation interface into a JavaScript- and React-centered application aligned with Georgia Tech's visual identity and design system. My full-stack contributions included bimanual arm and gripper-control workflows, an integrated video playlist, LLM-assisted pixel-to-object matching, and updates to backend data structures and data management. Because the original research system is covered by an NDA, I rebuilt this portfolio repository independently, preserving its key interface patterns and functionality without including proprietary code, private research data, or restricted implementation details.
+
+## How the System Works
+
+Select the preview below to watch a short demonstration of the robotics teaching workflow.
+
+[![Watch the How the System Works demonstration](docs/readme/how-system-works-cover.svg)](docs/readme/how-system-works.mov)
+
+[**Watch the system demonstration (MOV, 20 MB) →**](docs/readme/how-system-works.mov)
+
 ## Link to Live Demo
 
 [https://robotics-interface-w4gq.vercel.app](https://robotics-interface-w4gq.vercel.app)
@@ -14,11 +24,9 @@ This implementation focuses on the human-facing robotics workflow — participan
 
 [https://github.com/EasonWang66/Robotics_Interface](https://github.com/EasonWang66/Robotics_Interface)
 
-## Interface Modernization
+## Original Python Interface
 
-I worked on transforming the original Python interface into a JavaScript and React application, improving the interaction flow and aligning the visual system with the Georgia Tech design system.
-
-**Original Python interface**
+For comparison, the original research interface used a Python-driven desktop UI.
 
 ![Original Python robotics teaching interface](docs/readme/old-python-interface.png)
 
