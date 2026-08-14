@@ -14,39 +14,49 @@ This implementation focuses on the human-facing robotics workflow — participan
 
 [https://github.com/EasonWang66/Robotics_Interface](https://github.com/EasonWang66/Robotics_Interface)
 
+## Interface Modernization
+
+I worked on transforming the original Python interface into a JavaScript and React application, improving the interaction flow and aligning the visual system with the Georgia Tech design system.
+
+**Original Python interface**
+
+![Original Python robotics teaching interface](docs/readme/old-python-interface.png)
+
 ## Live Demo Walkthrough
 
-1. **Enter the teaching study.** The participant ID is prefilled as `portfolio_demo` and locked for public visitors. Select **Start demo** to continue without entering personal information.
+The public demo uses the prefilled `portfolio_demo` profile and simulated robot actions, so you can explore the complete workflow without entering personal information or connecting to robotics hardware.
 
-   Participant setup page
+1. **Enter the teaching study.** Confirm the locked `portfolio_demo` participant ID, then select **Start demo**.
 
-2. **Choose a study visit.** Select Visit 1, Visit 2, or Visit 3 to preview the interfaces and features available during different stages of the teaching study.
+   ![Participant setup page with the portfolio demo ID](docs/readme/01-participant-setup.png)
 
-   Visit selection page
+2. **Choose a study visit.** Open **Visit 1** for the core define, demonstrate, assign, and review workflow. Visits 2 and 3 preview guided refinement and domain-authoring stages.
 
-3. **Open the box-packing domain.** Select the available box-packing domain to enter the teaching workspace. The domain remains available after the completion video so visitors can continue exploring.
+   ![Visit selection page with three study stages](docs/readme/02-visit-selection.png)
 
-   Domain selection page
+3. **Open the box-packing domain.** Select **Start teaching** on the available Box Packing card. After reviewing the completion video, the domain remains available for continued exploration.
 
-4. **Define and review robot skills.** Add a skill name and description, review the prefilled portfolio skill, or remove skills to see how the teaching workflow updates its demonstrations.
+   ![Box Packing domain selection page](docs/readme/03-domain-selection.png)
 
-   Skill definition workspace
+4. **Define reusable robot skills.** Review the prefilled **Pick item** skill or add a new name and description. Changes are stored in the browser-local portfolio state.
 
-5. **Explore bimanual demonstration controls.** Open the Demonstrate tab to preview left-arm, right-arm, and synchronized controls. Robot and gripper commands are safely simulated in the public deployment.
+   ![Skill definition workspace with the Pick item skill](docs/readme/04-skill-definition.png)
 
-   Bimanual robot control workspace
+5. **Explore bimanual demonstration controls.** Open **Demonstrate** to inspect synchronized and independent arm controls, gripper-closure sliders, skill selection, and recording controls. Commands are safely simulated in the public deployment.
 
-6. **Select an object from the demonstration image.** Choose **Select from last frame**, then click the bundled robot demonstration image to preview pixel-based object assignment without downloading a rosbag.
+   ![Bimanual robot and demonstration controls](docs/readme/05-bimanual-controls.png)
 
-   Pixel-based object assignment
+6. **Assign an object from the demonstration image.** On the bundled demonstration, select **Select from last frame**, then click an object in the image to preview pixel-based assignment without downloading a rosbag.
 
-7. **Build a task recipe.** Open the Assign to Tasks tab, add demonstrated skills to the execution order, select associated objects, rearrange steps, and save the recipe.
+   ![Pixel-based object selection using the bundled demonstration frame](docs/readme/06-object-selection.png)
 
-   Task recipe editor
+7. **Build a task recipe.** Open **Assign to tasks**, add a demonstrated skill to the execution order, associate an object, adjust the step order, and select **Save recipe**.
 
-8. **Review the domain completion video.** Return to the workspace and select **Finish this domain**. The built-in player supports pausing, resuming, seeking, and replaying; completing the video does not lock the portfolio domain.
+   ![Task recipe editor with a demonstrated skill in the execution order](docs/readme/07-task-recipe.png)
 
-   Domain completion video
+8. **Review the completion video.** Select **Finish this domain** to open the built-in player. Pause, seek, replay, or close the video; finishing it does not lock the portfolio domain.
+
+   ![Box Packing completion video player](docs/readme/08-completion-video.png)
 
 ## Tools and Technologies Used
 
