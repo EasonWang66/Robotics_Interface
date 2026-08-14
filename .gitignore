@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+node_modules/
+web/dist/
+Data/Skills_Dataset/

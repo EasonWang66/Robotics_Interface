@@ -1,0 +1,3 @@
+Two plastic bananas, two Jell-O boxes, and two Spam cans, along with a cardboard box are laid out in front of the robot.
+Participants are asked to manipulate the robot to pack some of these food items into the cardboard box.
+The robot is able to open gripper, close gripper, and move.
