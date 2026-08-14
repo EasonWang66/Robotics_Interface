@@ -12,7 +12,7 @@ During my internship with Georgia Tech's School of Interactive Computing, I help
 
 Select the preview below to watch a short demonstration of the robotics teaching workflow.
 
-[![Watch the How the System Works demonstration](docs/readme/how-system-works-cover.svg)](https://youtu.be/BJ0YpYETq-0)
+[![Bimanual robot arms demonstrating the teaching system](docs/readme/how-system-works-preview.png)](https://youtu.be/BJ0YpYETq-0)
 
 [**Watch the system demonstration on YouTube →**](https://youtu.be/BJ0YpYETq-0)
 
